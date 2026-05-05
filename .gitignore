@@ -1,0 +1,46 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Байткод Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Веса модели (большие бинарные файлы)
+models/*.pt
+models/*.pth
+models/*.onnx
+
+# Данные (сырые фото и разметка не хранятся в репо)
+data/raw/
+data/annotated/
+data/samples/
+
+# Результаты инференса
+results/images/
+results/reports/
+
+# Артефакты обучения YOLOv8 (ultralytics сохраняет сюда runs/)
+runs/
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# Переменные окружения
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Логи
+*.log

@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+
+  # PostgreSQL
+  postgres:
+    image: postgres:16
+    container_name: wheat_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # FastAPI
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: wheat_api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres/${POSTGRES_DB}
+    env_file:
+      - .env
+    volumes:
+      - ./models:/app/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Telegram Bot
+  bot:
+    build:
+      context: .
+      dockerfile: tg_bot/Dockerfile
+    container_name: wheat_bot
+    environment:
+      API_URL: http://api:8000/analyze
+    env_file:
+      - .env
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

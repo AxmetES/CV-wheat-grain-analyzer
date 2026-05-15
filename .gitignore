@@ -4,7 +4,7 @@ venv/
 env/
 
 # Байткод Python
-__pycache__/
+__pycache__/**
 *.py[cod]
 *.pyo
 
@@ -38,9 +38,18 @@ notebooks/.ipynb_checkpoints/
 .vscode/
 *.swp
 *.swo
-
+.claude
 # macOS
 .DS_Store
+.venv
 
 # Логи
 *.log
+.idea/
+.vscode/
+*.swp
+*.swo
+
+data
+notebooks
+src

@@ -1,8 +1,13 @@
 """
 Конфигурация проекта: пути, пороги, названия классов.
 """
-
+import os
 from pathlib import Path
+from environs import Env
+
+env = Env()
+env.read_env(os.path.join(os.path.dirname(__file__), '.env'))
+
 
 # ---------------------------------------------------------------------------
 # Корневая директория проекта
@@ -60,3 +65,20 @@ IOU_THRESHOLD: float = 0.45  # порог пересечения областе�
 BOX_THICKNESS: int = 2
 FONT_SCALE: float = 0.55
 FONT_THICKNESS: int = 1
+
+
+class Settings:
+    def __init__(self):
+        self.TG_TOKEN: str = env.str("TG_TOKEN")
+        self.HF_TOKEN: str = env.str("HF_TOKEN")
+
+        self.DB_HOST = env.str("POSTGRES_HOST")
+        self.DB_PORT = env.int("POSTGRES_PORT")
+        self.DB_NAME = env.str("POSTGRES_DB")
+        self.DB_USER = env.str("POSTGRES_USER")
+        self.DB_PASSWORD = env.str("POSTGRES_PASSWORD")
+        self.DATABASE_URL = f"postgresql+asyncpg://{self.DB_USER}:{self.DB_PASSWORD}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
+
+        self.API_URL = env.str("API_URL")
+
+settings = Settings()
